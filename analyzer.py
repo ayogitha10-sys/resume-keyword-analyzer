@@ -67,3 +67,58 @@ def analyze(job, resume, extra=""):
         score = round(100 * len(matched) / len(wanted), 1)
     return {"score": score, "matched": matched, "missing": missing,
             "other": other, "job": wanted, "resume": present}
+# The title before the first recognized section is treated as a header.
+HEADINGS = {
+    "Skills": ["skills", "technical skills", "key skills", "core competencies", "technologies"],
+    "Experience": ["experience", "professional experience", "internships", "work experience", "employment history", "internship experience", "employment"],
+    "Projects": ["projects", "academic projects", "personal projects", "selected projects", "project experience"],
+    "Education": ["education", "academic qualifications", "education details", "academic background"],
+    "Summary": ["profile", "professional summary", "summary", "career objective", "objective", "about me"],
+    "Other": ["certifications", "awards", "languages", "achievements", "interests", "references", "activities"]
+}
+
+
+def sections(text):
+    parts = {"Header": []}
+    current = "Header"
+    labels = {title: group for group, names in HEADINGS.items() for title in names}
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        first, colon, rest = line.partition(":")
+        title = normalize(first)
+        if title in labels:
+            current = labels[title]
+            parts.setdefault(current, [])
+            if colon and rest.strip():
+                parts[current].append(rest.strip())
+        else:
+            parts[current].append(line)
+    return {key: "\n".join(value) for key, value in parts.items()}
+
+
+def review(text, result):
+    parts = sections(text)
+    email = any("@" in w and w.split("@")[0] and "." in w.split("@")[-1].strip(".")
+                for w in text.split())
+    work = (parts.get("Experience","") + "\n" + parts.get("Projects","")).strip()
+    verbs = "built created developed analyzed analysed trained deployed tested automated reduced improved implemented designed managed delivered engineered maintained processed led wrote optimized increased".split()
+    active = any(normalize(line).split()[:1] and normalize(line).split()[0] in verbs
+                 for line in work.splitlines())
+    measured = any(any(c.isdigit() for c in line) and
+                   ("%" in line or any(w in normalize(line).split() for w in
+                   "tests records users rows files hours minutes reports students transactions seconds".split()))
+                   for line in work.splitlines())
+    checks = [
+        ("Contact email", email, 5, "Add a professional email near your name or check its extracted spelling."),
+        ("Skills section", bool(parts.get("Skills")), 5, "Use a Skills heading followed by tools you can demonstrate."),
+        ("Education section", bool(parts.get("Education")), 5, "Use Education on its own line, then your degree, institution and year."),
+        ("Experience or projects", bool(work), 10, "Add a Projects or Experience heading and describe your contribution."),
+        ("Action-led example", active, 5, "Begin a project line with a specific verb such as Built, Tested or Analyzed."),
+        ("Evidence of scale", measured, 10, "Include a verified number with context, such as records processed or tests passed. Never invent figures.")
+    ]
+    points = sum(weight for _, passed, weight, _ in checks if passed)
+    total = len(result["job"])
+    keyword_points = round(60 * len(result["matched"]) / total) if total else None
+    return parts, checks, keyword_points, points

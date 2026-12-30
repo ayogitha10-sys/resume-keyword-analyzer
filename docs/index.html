@@ -1,33 +1,44 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SkillMatch | Résumé keyword analyzer</title><link rel="icon" href="data:,">
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>SkillMatch • Résumé review</title><link rel="icon" href="data:,">
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:1230px;background:#f5f6fb;color:#1a2342;font:15px/1.5 "Segoe UI",sans-serif;padding:0 4%}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #dcdfee}.brand{font-size:21px;font-weight:750;letter-spacing:-.7px}.brand i{display:inline-block;background:#5941d1;color:white;padding:3px 9px;border-radius:11px;margin-right:8px;font-style:normal}a,summary{color:#5141bf;font-weight:600}h1{margin:24px 0 2px;font-size:clamp(26px,3vw,38px);letter-spacing:-1px}p{margin:5px 0 16px;color:#515c79}fieldset{min-width:0;border:0;padding:0;margin:0}main{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:start}article,aside{min-width:0;padding:23px;border-radius:21px;background:white;box-shadow:0 4px 20px #17265106;border:1px solid #e2e4f1}button,select,input,textarea{font:inherit;border:1px solid #d5d9ea;border-radius:10px;background:white;padding:9px 12px;color:inherit;max-width:100%}textarea,input{background:#fafbff;width:100%;display:block}textarea{height:122px;resize:vertical}label,h3{display:block;font-size:15px;font-weight:650;margin:13px 0 6px}button,select,summary{cursor:pointer}button{color:#5141bf;font-weight:600}button:hover{background:#eeebff}#go{background:#5741d8;color:white;padding:12px 26px}#go:hover{background:#36229f}.actions{margin:18px 0 8px}.hero{background:radial-gradient(ellipse at top right,#8664fa,transparent 75%),#322286;padding:19px 23px;border-radius:16px;color:white}.hero strong{font-size:40px;letter-spacing:-1px}progress{display:block;width:100%;height:11px;border:none;accent-color:#72ebc7;margin:7px 0 10px}progress::-webkit-progress-bar{background:#ffffff38;border-radius:20px}progress::-webkit-progress-value{background:#72ebc7;border-radius:20px}small{color:#5b6580;font-size:13px}.chips span{background:#dff7ee;color:#08634c;display:inline-block;padding:5px 12px;border-radius:16px;margin:2px 5px 2px 0;font-weight:600;font-size:14px;overflow-wrap:anywhere}#missing span{background:#fff0da;color:#90470c}#other span{background:#ebeafa;color:#4b4597}#tip{background:#f4f2ff;padding:12px;border-radius:12px;font-size:14px;margin:15px 0 6px}details{padding:10px 0;border-top:1px solid #e3e5f0;overflow-wrap:anywhere}footer{margin:20px 0}#message{color:#80390f;margin:6px 0}summary{padding:3px 0}#proof p{margin:6px 0}#report{overflow-wrap:anywhere}@media(max-width:850px){main{grid-template-columns:1fr}article,aside{padding:15px}textarea{height:167px}}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#162b45;font:15px/1.5 'Segoe UI',Arial,sans-serif}
+main,header div{max-width:1230px;margin:auto;padding:0 4%}header{background:white;border-bottom:1px solid #dde3ee}header div,.row,.check{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header div{height:72px}header b{font-size:22px;letter-spacing:-1px}header i{display:inline-block;background:#15473f;color:#9ff1cd;padding:2px 10px;border-radius:10px;font-style:normal;margin-right:9px}
+a,summary{color:#126458;font-weight:600}h1{font:normal clamp(33px,4vw,48px)/1.12 Georgia;letter-spacing:-1.6px;margin:9px 0}h2{font-size:20px;margin:0}h3{font-size:15px;margin:14px 0 6px}p{margin:5px 0 14px;color:#475d72}.intro{margin:28px 0 22px}.eyebrow{color:#176a5a;font-size:11px;letter-spacing:2px;font-weight:750}fieldset{padding:0;min-width:0;margin:0;border:0}.grid{display:grid;grid-template-columns:1.07fr 1fr;gap:22px;align-items:start}article,aside,.panel{min-width:0;background:white;border:1px solid #e0e6eb;border-radius:19px;padding:22px;box-shadow:0 5px 16px #14284c04}
+button,select,input,textarea{font:inherit;max-width:100%;padding:10px 12px;color:inherit;border:1px solid #cdd8e1;border-radius:10px;background:white}button,summary,select,.drop{cursor:pointer}button{font-weight:600;font-size:14px}button:hover{background:#e0f5ef}textarea,input{display:block;width:100%;background:#fbfcfe;font-size:14px}textarea{resize:vertical;height:126px}#resume{height:165px}label{display:block;font-weight:650;margin:15px 0 7px}small{font-size:13px;color:#53687c;font-weight:400}.drop{position:relative;background:#f0faf6;border:1px dashed #68ac98;border-radius:12px;padding:17px;text-align:center;color:#126458;margin:12px 0 4px;overflow-wrap:anywhere}.drop:focus-within{outline:2px solid #166556}.drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.drop small{display:block;margin-top:3px}
+#go{background:#105e50;color:white;padding:13px 18px;flex:1}#go:hover{background:#10453d}.actions{margin:15px 0 8px}#message{color:#a0491b}#report{overflow-wrap:anywhere}
+.hero{background:radial-gradient(ellipse at right top,#23585d,transparent 75%),#112c42;color:white;padding:22px;border-radius:19px}.hero .row{justify-content:start;gap:20px}.hero small{color:#c9dce5}.hero h2{font-family:Georgia;font-weight:400;font-size:25px;margin-bottom:4px}#ring{background:conic-gradient(#8ce8c4 var(--fill),#ffffff26 0);width:110px;height:110px;padding:8px;border-radius:50%}#ring div{border-radius:50%;height:100%;background:#15384a;display:grid;place-content:center;text-align:center;line-height:1.1}#ats{font-size:36px}.track{margin-top:18px;border-top:1px solid #ffffff29;padding-top:14px}progress{width:100%;height:8px;display:block;border:none;margin:8px 0;accent-color:#8ce8c4}progress::-webkit-progress-bar{background:#ffffff29;border-radius:10px}progress::-webkit-progress-value{background:#8ce8c4;border-radius:10px}.panel{margin-top:14px}.chips span{display:inline-block;border-radius:8px;font-weight:600;font-size:14px;padding:5px 10px;margin:2px 5px 2px 0;background:#e1f6ed;color:#126450}#missing span{background:#fff1de;color:#994b13}#other span{background:#eef1fc;color:#4758a2}#tip{background:#f2f6fc;padding:12px;border-radius:10px;margin:14px 0 0}details{border-top:1px solid #e0e7ef;padding:12px 0}summary{padding:3px 0}details p{white-space:pre-wrap;margin:7px 0}#fields .row,.check{font-size:14px;padding:6px 0}ul{padding-left:20px}li{margin:6px 0}footer{margin:22px 0 32px}.panel h2{margin-bottom:10px}.pill{background:#e0f4eb;color:#166458;padding:5px 12px;border-radius:30px;font-size:13px}#filename{overflow-wrap:anywhere}#report[hidden]+div{display:block}#empty{display:none}
+@media(max-width:850px){.grid{grid-template-columns:1fr}article,.panel,.hero{padding:16px}.hero .row{gap:12px}.intro{margin:18px 0}#ring{width:91px;height:91px}#ats{font-size:30px}.hero h2{font-size:21px}header div{height:60px}}
 </style>
-<script defer src="brython.js"></script>
+<script defer src="./brython.js"></script><script defer src="./fflate.js"></script>
 <body onload="brython()">
-<header><div class="brand"><i>✓</i>SkillMatch</div><a href="https://github.com/ayogitha10-sys/resume-keyword-analyzer">Python source &amp; tests ↗</a></header>
-<h1>How does your résumé match the role?</h1>
-<p>Compare skill keywords, see what’s missing and check the exact lines behind each match.</p>
-<main><article><fieldset disabled id="controls">
-<div class="row"><select id="sample" aria-label="Example role"><option>Data analyst</option><option>ML engineer</option><option>Data engineer</option></select><button id="load">Load example</button></div>
-<label for="job">01　Job description</label><textarea maxlength="30000" id="job" placeholder="Paste the role requirements here"></textarea>
-<label for="resume">02　Résumé text</label><textarea maxlength="30000" id="resume" placeholder="Paste skills and project experience without personal details"></textarea>
-<label for="extra">Extra keywords <small> · optional</small></label><input id="extra" maxlength="300" placeholder="Kubernetes, Snowflake, Tableau">
-<div class="row actions"><button id="go">Analyze résumé →</button><button id="clear">Clear text</button></div>
-<div id="message" role="status">Loading Python…</div>
-<small>Runs in this tab. No text is uploaded or saved by the app. Remove contact details before pasting.</small>
+<header><div><b><i>✓</i>SkillMatch</b><a href="https://github.com/ayogitha10-sys/resume-keyword-analyzer">Source code ↗</a></div></header>
+<main><div class="intro"><div class="eyebrow">RÉSUMÉ WORKSPACE</div><h1>Review your résumé for the role.</h1><p>Check keyword coverage, spot gaps in your experience section and plan your next edit.</p></div>
+<div class="grid"><article><fieldset id="controls" disabled>
+<div class="row"><h2>Your documents</h2><button id="clear">Clear all</button></div>
+<label class="drop">↑　Upload résumé or drop a file here<small>Text-based PDF, DOCX or TXT · up to 5 MB</small><input id="file" type="file" accept=".txt,.docx,.pdf"></label>
+<small id="filename"></small>
+<label for="resume">Résumé text <small> · check the extracted text and edit it here</small></label><textarea id="resume" maxlength="30000" placeholder="Paste your résumé or choose a file"></textarea>
+<details id="editparts"><summary>Review auto-filled sections</summary><small>Check the headings and correct any text here. Applying rows rebuilds the résumé text with standard headings.</small>
+<div id="rows"></div><button id="apply" type="button">Apply edited rows</button></details>
+<label for="job">Job description</label><textarea id="job" maxlength="30000" placeholder="Paste the employer’s job requirements"></textarea>
+<label for="extra">Extra keywords <small> · optional, comma separated</small></label><input id="extra" maxlength="300" placeholder="Kubernetes, Snowflake">
+<div class="row actions"><button id="go">Analyze résumé →</button></div>
+<div id="message" role="status">Loading Python…</div><small>Files are read in this browser. The app does not store or upload your documents.</small>
+<details style="margin-top:16px" open><summary>Try a fictional example</summary><div class="row"><select id="sample" aria-label="Example"><option>Data analyst</option><option>ML engineer</option><option>Data engineer</option></select><button id="load">Load example</button></div></details>
 </fieldset></article>
-<aside id="report" aria-live="polite" hidden>
-<div class="hero"><div class="row">Keyword coverage<strong id="score"></strong></div><progress max="100" id="bar"></progress><div id="summary"></div></div>
-<h3>Matched skills</h3><div id="matched" class="chips"></div>
-<h3>Missing from résumé</h3><div id="missing" class="chips"></div>
-<h3>Other résumé skills</h3><div id="other" class="chips"></div>
-<p id="tip"></p>
-<h3>Check the evidence</h3><small>Select a skill to see the first matching line in each text.</small><div id="proof"></div>
-</aside></main>
-<footer><details><summary>How is the percentage calculated?</summary><p>Distinct matched skills divided by distinct recognized job skills, multiplied by 100. Repetition adds no points. This is a text comparison, not a hiring prediction or an employer’s ATS score. “No SQL experience” still matches SQL. Optional and required terms carry equal weight.</p></details>
-<details><summary>Which skills are recognized?</summary><p id="dictionary"></p><p>Extra keywords apply to both texts. Separate them with commas. Keep multi-word phrases on the same line.</p></details>
-<small>Yogitha · Day 03 · Python portfolio</small></footer>
+<div><div class="row" style="margin:0 0 12px"><h2>Review report</h2><span id="status" class="pill"></span></div>
+<div id="report" hidden aria-live="polite">
+<div class="hero"><div class="row"><div id="ring"><div><strong id="ats"></strong><small>out of 100</small></div></div><div><h2>ATS readiness</h2><small>SkillMatch estimate</small><br><small id="points"></small></div></div>
+<div class="track"><div class="row" style="justify-content:space-between">Keyword coverage <strong id="score"></strong></div><progress id="bar" max="100"></progress><small id="summary"></small></div></div>
+<small>This is a practice score, not an employer’s ATS result or hiring probability.</small>
+<div class="panel"><h2>Skills comparison</h2><h3>Matched</h3><div class="chips" id="matched"></div><h3>Missing from résumé</h3><div class="chips" id="missing"></div><h3>Other résumé skills</h3><div class="chips" id="other"></div></div>
+<div class="panel"><h2>Recommended changes</h2><p id="tip"></p><ul id="tips"></ul><small>Bullet template · [Action] + [task and tool] + [verified result].</small></div>
+<div class="panel"><h2>Score breakdown</h2><div id="checks"></div><details><summary>Detected résumé sections</summary><div id="fields"></div></details><details><summary>Keyword evidence</summary><div id="proof"></div></details></div>
+</div><div id="empty" class="panel">Check both documents, then select Analyze résumé to see a new report.</div></div></div>
+<footer><details><summary>How does the ATS estimate work?</summary><p>ATS means applicant tracking system. This independent checklist awards up to 60 points for distinct recognized job skills and 40 for résumé checks. We round keyword points to the nearest integer. No recognized job skills means no combined score. An email-like string, standard headings, selected action verbs and numbers with units are simple clues. The app cannot judge truth, seniority, design or employer preferences. A missing section may mean its heading was not recognized.</p></details>
+<details><summary>Which keywords are recognized?</summary><p id="dictionary"></p><p>Optional and required skills count equally. “No SQL experience” still matches SQL. Review the evidence and never add skills you do not have.</p></details>
+<small>Built by Yogitha　 /　 Python portfolio　 /　 Day 03</small></footer></main>
+<script src="reader.js"></script>
 <script type="text/python">
 """Plain Python. No packages or external services required."""
 SKILLS = {
@@ -98,6 +109,61 @@ def analyze(job, resume, extra=""):
         score = round(100 * len(matched) / len(wanted), 1)
     return {"score": score, "matched": matched, "missing": missing,
             "other": other, "job": wanted, "resume": present}
+# The title before the first recognized section is treated as a header.
+HEADINGS = {
+    "Skills": ["skills", "technical skills", "key skills", "core competencies", "technologies"],
+    "Experience": ["experience", "professional experience", "internships", "work experience", "employment history", "internship experience", "employment"],
+    "Projects": ["projects", "academic projects", "personal projects", "selected projects", "project experience"],
+    "Education": ["education", "academic qualifications", "education details", "academic background"],
+    "Summary": ["profile", "professional summary", "summary", "career objective", "objective", "about me"],
+    "Other": ["certifications", "awards", "languages", "achievements", "interests", "references", "activities"]
+}
+
+
+def sections(text):
+    parts = {"Header": []}
+    current = "Header"
+    labels = {title: group for group, names in HEADINGS.items() for title in names}
+    for line in text.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        first, colon, rest = line.partition(":")
+        title = normalize(first)
+        if title in labels:
+            current = labels[title]
+            parts.setdefault(current, [])
+            if colon and rest.strip():
+                parts[current].append(rest.strip())
+        else:
+            parts[current].append(line)
+    return {key: "\n".join(value) for key, value in parts.items()}
+
+
+def review(text, result):
+    parts = sections(text)
+    email = any("@" in w and w.split("@")[0] and "." in w.split("@")[-1].strip(".")
+                for w in text.split())
+    work = (parts.get("Experience","") + "\n" + parts.get("Projects","")).strip()
+    verbs = "built created developed analyzed analysed trained deployed tested automated reduced improved implemented designed managed delivered engineered maintained processed led wrote optimized increased".split()
+    active = any(normalize(line).split()[:1] and normalize(line).split()[0] in verbs
+                 for line in work.splitlines())
+    measured = any(any(c.isdigit() for c in line) and
+                   ("%" in line or any(w in normalize(line).split() for w in
+                   "tests records users rows files hours minutes reports students transactions seconds".split()))
+                   for line in work.splitlines())
+    checks = [
+        ("Contact email", email, 5, "Add a professional email near your name or check its extracted spelling."),
+        ("Skills section", bool(parts.get("Skills")), 5, "Use a Skills heading followed by tools you can demonstrate."),
+        ("Education section", bool(parts.get("Education")), 5, "Use Education on its own line, then your degree, institution and year."),
+        ("Experience or projects", bool(work), 10, "Add a Projects or Experience heading and describe your contribution."),
+        ("Action-led example", active, 5, "Begin a project line with a specific verb such as Built, Tested or Analyzed."),
+        ("Evidence of scale", measured, 10, "Include a verified number with context, such as records processed or tests passed. Never invent figures.")
+    ]
+    points = sum(weight for _, passed, weight, _ in checks if passed)
+    total = len(result["job"])
+    keyword_points = round(60 * len(result["matched"]) / total) if total else None
+    return parts, checks, keyword_points, points
 
 from browser import document as d, html, window
 
@@ -114,14 +180,76 @@ examples = {
 }
 
 
+def fill_rows():
+    d["rows"].clear()
+    for key, text in sections(d["resume"].value).items():
+        if key == "Header" or text:
+            label = html.LABEL("Name and contact" if key=="Header" else key)
+            field = html.TEXTAREA()
+            field.value = text
+            field.attrs["data-heading"] = key
+            field.style.height = "82px"
+            field.bind("input", mark_rows)
+            label <= field
+            d["rows"] <= label
+    d["apply"].disabled = True
+
+
+def mark_rows(event):
+    d["apply"].disabled = False
+    dirty(event)
+    d["message"].text = "Edited rows will be applied when you analyze."
+
+
+def apply_rows(event=None):
+    lines = []
+    for field in d["rows"].select("textarea"):
+        title = field.attrs["data-heading"]
+        if field.value.strip():
+            if title != "Header":
+                lines.append(title)
+            lines.append(field.value.strip())
+    d["resume"].value = "\n".join(lines)
+    d["apply"].disabled = True
+    d["filename"].text = "Edited text"
+    d["message"].text = "Updated. Analyze again to review your changes."
+
+
 def show(event=None):
     d["message"].text = ""
     d["report"].hidden = True
+    d["status"].text = "Ready to review"
     try:
-        result = analyze(d["job"].value, d["resume"].value, d["extra"].value)
+        if not d["resume"].value.strip():
+            raise ValueError("Upload a résumé or paste its text first. Add a job description for the full score.")
+        result = analyze(d["job"].value.strip() or ".", d["resume"].value, d["extra"].value)
     except ValueError as error:
         d["message"].text = str(error)
         return
+    parts, checks, kp, basics = review(d["resume"].value, result)
+    d["ats"].text = str(kp + basics) if kp is not None else "—"
+    d["ring"].style.setProperty("--fill", str(kp + basics if kp is not None else 0) + "%")
+    d["points"].text = f"{kp}/60 keywords + {basics}/40 résumé checks" if kp is not None else f"{basics}/40 résumé checks · add job skills for a full score"
+    d["checks"].clear()
+    d["tips"].clear()
+    d["fields"].clear()
+    for name, content in parts.items():
+        if content:
+            row = html.DETAILS()
+            row <= html.SUMMARY(name)
+            body = html.P()
+            body.text = content
+            row <= body
+            d["fields"] <= row
+    for title, passed, weight, advice in checks:
+        row = html.DIV(Class="check")
+        row <= html.SPAN(("✓  " if passed else "○  ") + title)
+        row <= html.B(f"{weight if passed else 0}/{weight}")
+        d["checks"] <= row
+        if not passed:
+            d["tips"] <= html.LI(advice)
+    if all(item[1] for item in checks):
+        d["tips"] <= html.LI("Check that each bullet describes your contribution and that all numbers are accurate.")
     score = result["score"]
     d["score"].text = "N/A" if score is None else f"{score:.1f}%"
     d["bar"].value = score or 0
@@ -142,38 +270,61 @@ def show(event=None):
             item <= html.P(label + " · " + line)
         d["proof"] <= item
     if score is None:
-        tip = "No recognized job skills. Add a keyword from the job description below the text boxes."
+        tip = "Paste a job description with recognizable skills or add its terms under Extra keywords. You can still review the résumé checks below."
     elif result["missing"]:
         tip = "Check " + result["missing"][0] + " first. If you have used it, describe a real task and its result. Otherwise, keep it as a learning goal."
     else:
         tip = "All recognized job skills appear. Review the evidence below to check that each claim is supported."
     d["tip"].text = tip
     d["report"].hidden = False
+    d["status"].text = "Review complete"
 
 
 def load(event=None):
     d["job"].value, d["resume"].value = examples[d["sample"].value]
+    d["resume"].value = "Alex Rao | alex@example.com\nSkills: " + ["Python, Pandas, SQL, Power BI", "Python, ML, sklearn", "Python, SQL, PySpark"][d["sample"].selectedIndex] + "\nProjects\n" + d["resume"].value + "\nEducation\nB.Tech, Example University"
+    d["editparts"].open = False
+    d["job"].attrs["data-sample"] = d["job"].value
+    d["filename"].text = "Fictional example"
+    d["file"].value = ""
     d["extra"].value = ""
     show()
 
 
 def dirty(event):
     d["report"].hidden = True
+    d["status"].text = "Ready to review"
     d["message"].text = "Select Analyze to update your results."
+    if event.target.id == "resume":
+        d["filename"].text = "Edited text"
+        fill_rows()
 
 
 def clear(event):
     for key in ["resume", "job", "extra"]:
         d[key].value = ""
     d["report"].hidden = True
+    d["status"].text = "Ready to review"
     d["proof"].clear()
+    d["fields"].clear()
+    d["file"].value = ""
+    fill_rows()
+    d["filename"].text = "No file selected"
     d["message"].text = "Ready for your own text."
     d["job"].focus()
 
 
 for key in ["job", "resume", "extra"]:
     d[key].bind("input", dirty)
-d["go"].bind("click", show)
+d["apply"].bind("click", apply_rows)
+def refresh(event):
+    if not d["apply"].disabled:
+        apply_rows()
+    show()
+    if not d["report"].hidden and window.innerWidth < 850:
+        d["report"].scrollIntoView()
+d["go"].bind("click", refresh)
+
 d["load"].bind("click", load)
 d["clear"].bind("click", clear)
 d["dictionary"].text = " · ".join(sorted(SKILLS))

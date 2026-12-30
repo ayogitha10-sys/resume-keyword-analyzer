@@ -39,3 +39,23 @@ class MatchTests(unittest.TestCase):
 
     def test_text_only(self):
         self.assertEqual(analyze("SQL", "No SQL experience")["score"], 100)
+
+class ReviewTests(unittest.TestCase):
+    def test_basic(self):
+        from analyzer import review
+        text = "Skills: Python"
+        self.assertEqual(review(text, analyze("Python SQL", text))[2:], (30, 5))
+
+    def test_no_keywords(self):
+        from analyzer import review
+        text = "Technical Skills: Python"
+        self.assertIsNone(review(text, analyze("xyz", text))[2])
+
+    def test_full(self):
+        from analyzer import review
+        text = "Alex alex@example.com\nSkills: SQL\nEducation\nDegree\nProjects\nBuilt 12 reports"
+        self.assertEqual(review(text, analyze("SQL", text))[2:], (60, 40))
+
+    def test_sections(self):
+        from analyzer import sections
+        self.assertEqual(sections("EDUCATION\nDegree\nWork Experience: Analyst")["Experience"], "Analyst")
