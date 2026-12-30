@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkillMatch | Résumé keyword analyzer</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1230px;background:#f5f6fb;color:#1a2342;font:15px/1.5 "Segoe UI",sans-serif;padding:0 4%}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #dcdfee}.brand{font-size:21px;font-weight:750;letter-spacing:-.7px}.brand i{display:inline-block;background:#5941d1;color:white;padding:3px 9px;border-radius:11px;margin-right:8px;font-style:normal}a,summary{color:#5141bf;font-weight:600}h1{margin:24px 0 2px;font-size:clamp(26px,3vw,38px);letter-spacing:-1px}p{margin:5px 0 16px;color:#515c79}fieldset{min-width:0;border:0;padding:0;margin:0}main{display:grid;grid-template-columns:1.3fr 1fr;gap:22px;align-items:start}article,aside{min-width:0;padding:23px;border-radius:21px;background:white;box-shadow:0 4px 20px #17265106;border:1px solid #e2e4f1}button,select,input,textarea{font:inherit;border:1px solid #d5d9ea;border-radius:10px;background:white;padding:9px 12px;color:inherit;max-width:100%}textarea,input{background:#fafbff;width:100%;display:block}textarea{height:122px;resize:vertical}label,h3{display:block;font-size:15px;font-weight:650;margin:13px 0 6px}button,select,summary{cursor:pointer}button{color:#5141bf;font-weight:600}button:hover{background:#eeebff}#go{background:#5741d8;color:white;padding:12px 26px}#go:hover{background:#36229f}.actions{margin:18px 0 8px}.hero{background:radial-gradient(ellipse at top right,#8664fa,transparent 75%),#322286;padding:19px 23px;border-radius:16px;color:white}.hero strong{font-size:40px;letter-spacing:-1px}progress{display:block;width:100%;height:11px;border:none;accent-color:#72ebc7;margin:7px 0 10px}progress::-webkit-progress-bar{background:#ffffff38;border-radius:20px}progress::-webkit-progress-value{background:#72ebc7;border-radius:20px}small{color:#5b6580;font-size:13px}.chips span{background:#dff7ee;color:#08634c;display:inline-block;padding:5px 12px;border-radius:16px;margin:2px 5px 2px 0;font-weight:600;font-size:14px;overflow-wrap:anywhere}#missing span{background:#fff0da;color:#90470c}#other span{background:#ebeafa;color:#4b4597}#tip{background:#f4f2ff;padding:12px;border-radius:12px;font-size:14px;margin:15px 0 6px}details{padding:10px 0;border-top:1px solid #e3e5f0;overflow-wrap:anywhere}footer{margin:20px 0}#message{color:#80390f;margin:6px 0}summary{padding:3px 0}#proof p{margin:6px 0}#report{overflow-wrap:anywhere}@media(max-width:850px){main{grid-template-columns:1fr}article,aside{padding:15px}textarea{height:167px}}
+</style>
+<script defer src="brython.js"></script>
+<body onload="brython()">
+<header><div class="brand"><i>✓</i>SkillMatch</div><a href="https://github.com/ayogitha10-sys/resume-keyword-analyzer">Python source &amp; tests ↗</a></header>
+<h1>How does your résumé match the role?</h1>
+<p>Compare skill keywords, see what’s missing and check the exact lines behind each match.</p>
+<main><article><fieldset disabled id="controls">
+<div class="row"><select id="sample" aria-label="Example role"><option>Data analyst</option><option>ML engineer</option><option>Data engineer</option></select><button id="load">Load example</button></div>
+<label for="job">01　Job description</label><textarea maxlength="30000" id="job" placeholder="Paste the role requirements here"></textarea>
+<label for="resume">02　Résumé text</label><textarea maxlength="30000" id="resume" placeholder="Paste skills and project experience without personal details"></textarea>
+<label for="extra">Extra keywords <small> · optional</small></label><input id="extra" maxlength="300" placeholder="Kubernetes, Snowflake, Tableau">
+<div class="row actions"><button id="go">Analyze résumé →</button><button id="clear">Clear text</button></div>
+<div id="message" role="status">Loading Python…</div>
+<small>Runs in this tab. No text is uploaded or saved by the app. Remove contact details before pasting.</small>
+</fieldset></article>
+<aside id="report" aria-live="polite" hidden>
+<div class="hero"><div class="row">Keyword coverage<strong id="score"></strong></div><progress max="100" id="bar"></progress><div id="summary"></div></div>
+<h3>Matched skills</h3><div id="matched" class="chips"></div>
+<h3>Missing from résumé</h3><div id="missing" class="chips"></div>
+<h3>Other résumé skills</h3><div id="other" class="chips"></div>
+<p id="tip"></p>
+<h3>Check the evidence</h3><small>Select a skill to see the first matching line in each text.</small><div id="proof"></div>
+</aside></main>
+<footer><details><summary>How is the percentage calculated?</summary><p>Distinct matched skills divided by distinct recognized job skills, multiplied by 100. Repetition adds no points. This is a text comparison, not a hiring prediction or an employer’s ATS score. “No SQL experience” still matches SQL. Optional and required terms carry equal weight.</p></details>
+<details><summary>Which skills are recognized?</summary><p id="dictionary"></p><p>Extra keywords apply to both texts. Separate them with commas. Keep multi-word phrases on the same line.</p></details>
+<small>Yogitha · Day 03 · Python portfolio</small></footer>
+<script type="text/python">
+PYTHON_SOURCE
+</script></body></html>
