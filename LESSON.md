@@ -144,7 +144,7 @@ Both entries point to the same name. vocabulary builds that mapping from SKILLS.
 1. The frontend is the screen you see. HTML describes boxes and buttons. CSS controls colours, fonts and spacing. ui.py connects the Analyze button to show. A click is called an event. A function that responds to it is an event handler.
 
 
-2. show reads the three fields and calls analyze. If either main text is blank, the program raises ValueError. This is a message from Python that an input is unacceptable. The screen catches it, displays a helpful prompt and hides the previous result.
+2. show reads the three fields and calls analyze. If the résumé is blank, the program raises ValueError. This is a message from Python that an input is unacceptable. The screen catches it, displays a helpful prompt and hides the previous result.
 
 
 3. vocabulary builds the lookup. find_skills goes through the job text one line at a time, then does the same for the résumé. For each line it checks the known phrases. This is a nested loop, one loop running inside another.
@@ -168,13 +168,76 @@ A server is a computer program that responds to requests. GitHub Pages sends the
 build.py reads analyzer.py, ui.py and layout.html and writes docs/index.html. This is the build step. When that output is pushed to the configured GitHub branch, GitHub Pages publishes the docs folder. The demo works independently of the developer’s laptop.
 
 
-## 05 · Testing and interview practice
+## 05 · How the upload and ATS review work
+
+
+### What is an applicant tracking system?
+
+
+Employers use an applicant tracking system, or ATS, to manage applications. Each employer can choose different rules. SkillMatch gives you a practice checklist. It cannot tell you whether an employer will shortlist you.
+
+
+### How do I upload a résumé?
+
+
+Select a text-based PDF, DOCX or TXT file up to 5 MB. PDFs can contain up to 12 pages. The app accepts at most 30,000 extracted characters. A scanned picture needs optical character recognition (OCR), a separate process that converts an image of words into text.
+
+
+Python runs the analysis. Browser file handling uses JavaScript with PDF.js for PDFs and fflate to open the compressed DOCX contents. TXT files are read directly. The app reads the document in the current browser tab and copies text into an editable box. No file is sent to a résumé analysis server.
+
+
+### What happens to the rows?
+
+
+sections() reads each line. A recognized heading such as Education starts a group. The following lines belong to that group until another recognized heading appears. Text before the first heading goes in the contact row. Check the order, especially if the original uses columns or tables. Edit either the full text or the detected rows. Applying the rows rebuilds the text using standard headings.
+
+
+### How do I calculate the score by hand?
+
+
+- Check — Available points
+
+
+- Keywords — 60 × matched skills ÷ recognized job skills, rounded
+
+
+- Email — 5 for an email-like string
+
+
+- Skills — 5 for a recognized section with content
+
+
+- Education — 5 for a recognized section with content
+
+
+- Experience or projects — 10 for a recognized section with content
+
+
+- Action verb — 5 for a work or project line beginning with a known verb
+
+
+- Scale — 10 for a number with a recognized unit or percent sign
+
+
+In the data analyst example, four of six skills earn 40 of 60 points. The résumé earns 30 of 40 because the projects lack a recognized measure of scale. The estimated total is 70 out of 100. The separate keyword coverage is 66.7%. These two numbers answer different questions.
+
+
+> Try it   •   For the fictional example, replace “Analyzed monthly sales” with “Analyzed 250 records”. Notice the change in points. For a real résumé use only verified results. If the job is blank, the app reports only the checks out of 40.
+
+
+### What do these rules miss?
+
+
+A heading in an unfamiliar style can go undetected. A number does not prove impact and an email-like string does not guarantee deliverability. A simple text reader cannot judge typography, hiring decisions or whether a claim is true. Correct errors in the extracted text and verify the suggestions yourself.
+
+
+## 06 · Testing and interview practice
 
 
 ### How do you know it works?
 
 
-A test compares what you expect with what the program actually returns. We ran eleven Python tests. They cover cleaning, partial scores, whole words, aliases, repeated words, empty fields, unknown skills, custom terms, C++ versus C#, first-line evidence and a known limitation with negative sentences.
+A test compares what you expect with what the program actually returns. We ran fifteen Python tests. They cover cleaning, partial scores, whole words, aliases, repeated words, empty fields, unknown skills, custom terms, C++ versus C#, first-line evidence and a known limitation with negative sentences.
 
 
 - Input or case — Expected behaviour
@@ -264,7 +327,7 @@ If the app finds five skills and four are correct, precision is four out of five
 The app automatically cleans text, looks up aliases, compares sets, calculates coverage and collects evidence after a click. The person still verifies the statements. The tool does not rewrite a résumé, send a job application or contact a recruiter.
 
 
-## 06 · Practise before looking at the complete code
+## 07 · Practise before looking at the complete code
 
 
 ### Exercise one • do it by hand
